@@ -2,62 +2,101 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin;
 use App\Models\Ban;
 use App\Models\User;
-use App\Models\Admin;
 use App\Rules\IranianNationalCode;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class AdminController extends Controller
 {
-        public function become_admin_form(Request $request){
-        return view("become-admin-form");
+    private function ensureAdmin(): Admin
+    {
+        $user = Auth::user();
+        abort_unless($user && $user->role === 'admin' && $user->admin, 403);
+
+        return $user->admin;
     }
 
-    public function become_admin(Request $request , User $user){
+    public function become_admin_form(User $user)
+    {
+        abort_unless(Auth::id() === $user->id && Auth::user()?->role === 'admin', 403);
+
+        return view('become-admin-form', ['user' => $user]);
+    }
+
+    public function become_admin(Request $request, User $user)
+    {
+        abort_unless(Auth::id() === $user->id && Auth::user()?->role === 'admin', 403);
+
         $validated = $request->validate([
-            'national_code' => ['required' , Rule::unique('admins' , 'national_code') , new IranianNationalCode],
-            'information' => ['required'],
-            'age' => ['required'],
+            'national_code' => ['required', Rule::unique('admins', 'national_code'), new IranianNationalCode()],
+            'information' => ['required', 'string', 'max:500'],
+            'age' => ['required', 'integer', 'min:18', 'max:120'],
         ]);
-        $validated['user_id'] = $user->id;
-        if($validated['age'] >= 18){
-            Admin::create($validated);
-            return redirect('/')->with('success','شما با موفقیت اطلاعات تکمیلی ادمین را پر کردید.');
-        }
+
+        Admin::updateOrCreate(
+            ['user_id' => $user->id],
+            $validated
+        );
+
+        return redirect('/')->with('success', 'اطلاعات تکمیلی ادمین با موفقیت ثبت شد.');
     }
 
-    public function admin_information_form(Admin $admin){
-        return view('admin-information-form');
+    public function admin_information_form(Admin $admin)
+    {
+        $currentAdmin = $this->ensureAdmin();
+        abort_unless($currentAdmin->id === $admin->id, 403);
+
+        return view('admin-information-form', ['admin' => $admin]);
     }
 
-    public function change_admin_information(Request $request ,  Admin $admin){
+    public function change_admin_information(Request $request, Admin $admin)
+    {
+        $currentAdmin = $this->ensureAdmin();
+        abort_unless($currentAdmin->id === $admin->id, 403);
+
         $validated = $request->validate([
-            'information' => ['sometimes'],
+            'information' => ['sometimes', 'string', 'max:500'],
         ]);
 
         $admin->update($validated);
-        return redirect('/')->with('success','اطلاعات ادمین با موفقیت بروزرسانی شد.');
+
+        return redirect('/')->with('success', 'اطلاعات ادمین با موفقیت بروزرسانی شد.');
     }
 
-    public function ban_user(User $user){
-        $validated ['user_id'] = $user->id;
-        $validated['admin_id'] = Auth::user()->admin->id;
-        $validated['email'] = $user->email;
-        Ban::create($validated);
-        return back()->with('success','کاربر با موفقیت بن شد.');
+    public function ban_user(User $user)
+    {
+        $admin = $this->ensureAdmin();
+        abort_if($user->id === Auth::id(), 403);
+
+        Ban::firstOrCreate(
+            ['user_id' => $user->id],
+            [
+                'admin_id' => $admin->id,
+                'email' => $user->email,
+            ]
+        );
+
+        return back()->with('success', 'کاربر با موفقیت مسدود شد.');
     }
 
-    public function unban_user(User $user){
+    public function unban_user(User $user)
+    {
+        $this->ensureAdmin();
         DB::table('bans')->where('user_id', $user->id)->delete();
-        return back()->with('success', 'کاربر با موفقیت آنبن شد.');
+
+        return back()->with('success', 'مسدودیت کاربر با موفقیت رفع شد.');
     }
 
-    public function ban_list(){
-        $ban_list = Ban::paginate(1);
-        return view('ban-list', ['bans'=> $ban_list]);
+    public function ban_list()
+    {
+        $this->ensureAdmin();
+        $banList = Ban::latest()->paginate(10);
+
+        return view('ban-list', ['bans' => $banList]);
     }
 }

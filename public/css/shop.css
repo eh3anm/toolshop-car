@@ -870,3 +870,53 @@ input[type="file"]{
   .blob, .media-glow, .hero-scroll{ animation: none !important; }
   .shop-card, .hero-media, .mini-card, .btn-ripple{ transition: none !important; }
 }
+
+/* ---------------------------------
+   RTL Overflow & Light-Theme Contrast Fixes
+----------------------------------*/
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.shop-shell {
+  overflow-x: clip;
+  width: 100%;
+}
+
+:root[data-theme="light"] .shop-card .text-white,
+:root[data-theme="light"] .shop-hero .hero-subtitle,
+:root[data-theme="light"] .shop-card a.text-white {
+  color: var(--shop-text) !important;
+}
+
+:root[data-theme="light"] .btn-outline-light {
+  color: var(--shop-text) !important;
+  border-color: rgba(15, 23, 42, 0.28) !important;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+:root[data-theme="light"] .btn-outline-light:hover {
+  background: rgba(15, 23, 42, 0.08) !important;
+}
+
+:root[data-theme="light"] .form-label {
+  color: rgba(15, 23, 42, 0.85) !important;
+}
+
+:root[data-theme="light"] .shop-navbar .nav-link,
+:root[data-theme="light"] .shop-navbar .navbar-brand {
+  color: #ffffff !important;
+}
+
+html, body {
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: clip !important;
+}
+
+:root[data-theme="light"] .badge-soft {
+  color: rgba(15, 23, 42, 0.82) !important;
+  background: rgba(15, 23, 42, 0.06) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+}

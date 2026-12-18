@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="320" rx="20" fill="url(#bg)"/>
+  <circle cx="330" cy="60" r="95" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="65" cy="280" r="85" fill="#ffffff" fill-opacity="0.06"/>
+  <rect x="24" y="22" width="96" height="30" rx="15" fill="#ffffff" fill-opacity="0.18"/>
+  <text x="72" y="42" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1">ISACO</text>
+  <path d="M145 120 H255 V235 H145 Z M165 135 V220 M188 135 V220 M212 135 V220 M235 135 V220" fill="#ffffff" fill-opacity="0.92" fill-rule="evenodd" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  <text x="200" y="294" text-anchor="middle" fill="#ffffff" fill-opacity="0.92" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">SERVICE FILTER PACK</text>
+</svg>

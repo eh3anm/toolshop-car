@@ -35,7 +35,7 @@
 
                       <div class="text-md-end">
                         <div class="small text-muted">قیمت</div>
-                        <div class="fw-bold">{{ $product->value }} تومان</div>
+                        <div class="fw-bold">{{ number_format((int) $product->value) }} تومان</div>
                       </div>
                     </div>
 
@@ -45,7 +45,7 @@
                       <a href="/single-product/product/{{ $product->id }}" class="btn btn-sm btn-outline-light">مشاهده</a>
 
                       @if((bool)Auth::user()->customer)
-                        <form action="/delete-from-order/order/{{ $product->orders->first()->id }}" method="POST">
+                        <form action="/delete-from-order/order/{{ $product->order_row_id ?? $product->orders->first()->id }}" method="POST">
                           @csrf
                           @method("DELETE")
                           <button class="btn btn-sm btn-danger" type="submit">حذف از سبد</button>
@@ -69,7 +69,7 @@
 
             <div class="d-flex justify-content-between align-items-center">
               <span class="text-muted">قیمت نهایی</span>
-              <span class="fw-bold">{{ $fee }} تومان</span>
+              <span class="fw-bold">{{ number_format((int) $fee) }} تومان</span>
             </div>
 
             <div class="shop-divider my-3"></div>

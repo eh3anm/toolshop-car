@@ -68,7 +68,7 @@
                     value="{{ request('term') }}"
                     aria-label="Search"
                   />
-                  <button class="btn btn-sm btn-glass  type="submit" title="جست و جو" data-bs-toggle="tooltip">
+                  <button class="btn btn-sm btn-glass" type="submit" title="جست و جو" data-bs-toggle="tooltip">
                     <i class="fas fa-search" aria-hidden="true"></i>
                   </button>
                 </form>

@@ -30,7 +30,7 @@
                 </div>
                 <div class="text-end">
                   <div class="small text-muted">قیمت</div>
-                  <div class="fw-bold">{{ $product->value }} تومان</div>
+                  <div class="fw-bold">{{ number_format((int) $product->value) }} تومان</div>
                 </div>
               </div>
 
